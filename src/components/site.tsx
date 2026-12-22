@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Compass, LineChart, Sparkles, User, Menu, X } from "lucide-react";
 import { BRAND } from "@/lib/data";
-import { cx } from "./ui";
+import { cx, scrollToHash } from "./ui";
 
 export function Logo({ compact }: { compact?: boolean }) {
   return (
@@ -40,14 +40,14 @@ export function SiteHeader() {
         <ul className="hidden items-center gap-12 md:flex">
           {NAV.map((n) => (
             <li key={n.href}>
-              <Link href={n.href} className="text-[15px] font-medium uppercase tracking-[0.08em] text-white/90 hover:text-white">
+              <Link href={n.href} onClick={(e) => scrollToHash(e, n.href)} className="text-[15px] font-medium uppercase tracking-[0.08em] text-white/90 hover:text-white">
                 {n.label}
               </Link>
             </li>
           ))}
         </ul>
         <div className="hidden items-center gap-3 md:flex">
-          <Link href="/#outlook" title="Practice Outlook: size your future practice" className="flex h-10 w-10 items-center justify-center rounded-full bg-cyan/15 text-cyan shadow-[0_0_18px_rgba(0,192,232,0.45)]">
+          <Link href="/#outlook" onClick={(e) => scrollToHash(e, "/#outlook")} title="Practice Outlook: size your future practice" className="flex h-10 w-10 items-center justify-center rounded-full bg-cyan/15 text-cyan shadow-[0_0_18px_rgba(0,192,232,0.45)]">
             <LineChart size={17} />
           </Link>
           <Link href="/programmes" title="Case Room: practise on a live case" className="flex h-10 w-10 items-center justify-center rounded-full bg-card-2 text-white">
@@ -67,7 +67,7 @@ export function SiteHeader() {
       {open && (
         <div className="border-t border-line px-6 py-4 md:hidden">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} onClick={() => setOpen(false)} className="block py-3 text-sm uppercase tracking-[0.1em] text-white">
+            <Link key={n.href} href={n.href} onClick={(e) => { setOpen(false); scrollToHash(e, n.href); }} className="block py-3 text-sm uppercase tracking-[0.1em] text-white">
               {n.label}
             </Link>
           ))}

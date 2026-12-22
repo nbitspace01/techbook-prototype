@@ -11,6 +11,13 @@ import { FAQS, MENTORS, PROGRAMMES, SPECIALTIES, inr, mentorOf } from "@/lib/dat
 const LINES = ["To earn your place in the top 1%", "To become the doctor other doctors refer to", "To build the practice others benchmark"];
 
 export default function Home() {
+  // Arriving from another page with a section in the address (e.g. /#the-way-in): jump to it
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+    return () => clearTimeout(t);
+  }, []);
   return (
     <SiteShell>
       <Hero />

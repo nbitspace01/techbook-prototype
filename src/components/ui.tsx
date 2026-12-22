@@ -30,8 +30,24 @@ export function Button({ children, href, variant = "accent", size = "md", classN
     variant === "light" && "bg-white text-black hover:bg-white/85",
     className,
   );
-  if (href) return <Link href={href} className={cls}>{children}</Link>;
+  if (href) return <Link href={href} onClick={(e) => scrollToHash(e, href)} className={cls}>{children}</Link>;
   return <button type={type} onClick={onClick} className={cls}>{children}</button>;
+}
+
+/**
+ * For links to a section ("#id" or "/#id"): when that section is on the current page,
+ * scroll to it ourselves. Next.js link handling and smooth scrolling otherwise stop short.
+ */
+export function scrollToHash(e: React.MouseEvent, href: string) {
+  const i = href.indexOf("#");
+  if (i < 0) return;
+  const path = href.slice(0, i) || window.location.pathname;
+  if (path !== window.location.pathname) return;
+  const el = document.getElementById(href.slice(i + 1));
+  if (!el) return;
+  e.preventDefault();
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+  history.replaceState(null, "", href.slice(i));
 }
 
 export function Chip({ active, children, onClick, icon }: { active?: boolean; children: React.ReactNode; onClick?: () => void; icon?: React.ReactNode }) {
