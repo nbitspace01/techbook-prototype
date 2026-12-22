@@ -33,6 +33,7 @@ export default function Showcase() {
               <p className="text-sm text-soft">{m.title} · {m.city}</p>
               <p className={`mt-4 text-sm leading-relaxed text-soft ${more ? "" : "line-clamp-2"}`}>{m.bio} Over {m.years} years in practice and {m.fellows} fellows mentored across India and abroad.</p>
               <button onClick={() => setMore(!more)} className="mt-1 text-sm font-semibold text-accent-hover">{more ? "Show less" : "Read more"}</button>
+              <Button href={`/legends/${m.handle}/login`} variant="outline" className="mt-5 w-full">Fellow log in</Button>
             </div>
           </div>
           <div className="mt-4 rounded-[18px] border border-line bg-card p-6">

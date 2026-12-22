@@ -5,11 +5,14 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
   Bell, BookOpen, PanelLeftClose, PanelLeftOpen, CalendarDays, CreditCard, ChevronDown, FileSignature, HardDrive,
-  LogOut, MonitorPlay, Radio, Receipt, Search, Settings, Store, TicketPercent, User, Video, Compass,
+  LogOut, MonitorPlay, Radio, Receipt, Search, Settings, Store, TicketPercent, User, Video,
 } from "lucide-react";
 import { Logo } from "./site";
 import { Avatar, cx } from "./ui";
 import { FELLOW, ME } from "@/lib/data";
+
+// The Legend whose Fellow the demo learner is: Sign out takes them back to that Legend's log in, as the real app's students
+const FELLOW_LEGEND = ME.handle;
 
 type Item = { label: string; href: string; icon: React.ElementType; badge?: string };
 type Group = { label: string; icon: React.ElementType; items: { label: string; href: string }[] };
@@ -85,9 +88,7 @@ function TopBar({ mode }: { mode: "studio" | "journey" }) {
                   <Link href="/journey/profile" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-soft hover:bg-white/5"><User size={15} /> My Journey</Link>
                 </>
               )}
-              {mode === "studio" && <Link href="/journey/circle" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-soft hover:bg-white/5"><Compass size={15} /> View as Fellow</Link>}
-              {mode === "journey" && <Link href="/studio/dialogues" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-soft hover:bg-white/5"><Compass size={15} /> View as Legend</Link>}
-              <Link href="/login" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-soft hover:bg-white/5"><LogOut size={15} /> Sign out</Link>
+              <Link href={mode === "studio" ? "/login" : `/legends/${FELLOW_LEGEND}/login`} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-soft hover:bg-white/5"><LogOut size={15} /> Sign out</Link>
             </div>
           )}
         </div>
@@ -182,26 +183,9 @@ function Sidebar() {
   );
 }
 
-/** Thin strip at the very top: which view this is, and a one-click switch */
-function ViewStrip({ mode }: { mode: "studio" | "journey" }) {
-  const teach = mode === "studio";
-  return (
-    <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-accent px-4 py-1.5 text-[13px] text-white">
-      <span>
-        Demo · You are viewing as <b>{teach ? "Teacher (Legend)" : "Learner (Fellow)"}</b>
-      </span>
-      <Link href={teach ? "/journey/circle" : "/studio/dialogues"} className="rounded-md bg-black/25 px-2.5 py-0.5 font-semibold hover:bg-black/40">
-        Switch to {teach ? "Learner" : "Teacher"} view
-      </Link>
-      <Link href="/" className="underline underline-offset-2 hover:text-white/80">Back to website</Link>
-    </div>
-  );
-}
-
 export function StudioShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen">
-      <ViewStrip mode="studio" />
       <TopBar mode="studio" />
       <div className="flex">
         <Sidebar />
@@ -214,7 +198,6 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
 export function JourneyShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen">
-      <ViewStrip mode="journey" />
       <TopBar mode="journey" />
       <main className="mx-auto max-w-[1200px] px-6 py-10">{children}</main>
     </div>
