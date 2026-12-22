@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
-  Bell, BookOpen, CalendarDays, CreditCard, ChevronDown, ChevronsLeft, ChevronsRight, FileSignature, HardDrive,
+  Bell, BookOpen, PanelLeftClose, PanelLeftOpen, CalendarDays, CreditCard, ChevronDown, FileSignature, HardDrive,
   LogOut, MonitorPlay, Radio, Receipt, Search, Settings, Store, TicketPercent, User, Video, Compass,
 } from "lucide-react";
 import { Logo } from "./site";
@@ -144,12 +144,23 @@ function Sidebar() {
   return (
     <aside className={cx("sticky top-[68px] hidden h-[calc(100vh-68px)] shrink-0 flex-col border-r border-line bg-panel md:flex", collapsed ? "w-[72px]" : "w-[248px]")}>
       <div className="flex-1 overflow-y-auto px-3 py-4">
-        {!collapsed && (
-          <div className="relative mb-4">
-            <Search size={14} className="absolute left-3 top-2.5 text-muted" />
-            <input placeholder="Search Studio" className="w-full rounded-[10px] border border-line bg-card px-8 py-2 text-[13px] text-white placeholder:text-muted outline-none focus:border-accent" />
-          </div>
-        )}
+        {/* Top row: search, and an icon-only button that hides or shows the menu names */}
+        <div className={cx("mb-4 flex items-center gap-2", collapsed && "justify-center")}>
+          {!collapsed && (
+            <div className="relative flex-1">
+              <Search size={14} className="absolute left-3 top-2.5 text-muted" />
+              <input placeholder="Search Studio" className="w-full rounded-[10px] border border-line bg-card px-8 py-2 text-[13px] text-white placeholder:text-muted outline-none focus:border-accent" />
+            </div>
+          )}
+          <button
+            onClick={() => setCollapsed(!collapsed)}
+            title={collapsed ? "Show menu" : "Hide menu"}
+            aria-label={collapsed ? "Show menu" : "Hide menu"}
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border border-line bg-card text-soft transition-colors hover:border-accent hover:text-white"
+          >
+            {collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
+          </button>
+        </div>
         {!collapsed && <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-muted">Offerings</p>}
         <div className="space-y-0.5">{STUDIO_MAIN.map((i) => <NavLink key={i.href} item={i} collapsed={collapsed} />)}</div>
         <div className="my-4 h-px bg-line" />
@@ -166,10 +177,6 @@ function Sidebar() {
         <NavLink item={{ label: "Calendar", href: "/studio/calendar", icon: CalendarDays }} collapsed={collapsed} />
         <NavLink item={{ label: "Vault", href: "/studio/vault", icon: HardDrive }} collapsed={collapsed} />
         <NavLink item={{ label: "Settings", href: "/studio/settings", icon: Settings }} collapsed={collapsed} />
-        <button onClick={() => setCollapsed(!collapsed)} className="flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-[13px] text-muted hover:text-white">
-          {collapsed ? <ChevronsRight size={17} /> : <ChevronsLeft size={17} />}
-          {!collapsed && "Collapse"}
-        </button>
       </div>
     </aside>
   );
