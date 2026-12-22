@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
-  Bell, BookOpen, Briefcase, CalendarDays, ChevronDown, ChevronsLeft, ChevronsRight, CreditCard, FileSignature, HardDrive,
-  LayoutGrid, LogOut, Mail, MonitorPlay, Radio, Receipt, Search, Settings, Store, TicketPercent, User, Users, Video, Compass,
+  Bell, BookOpen, CalendarDays, CreditCard, ChevronDown, ChevronsLeft, ChevronsRight, FileSignature, HardDrive,
+  LogOut, MonitorPlay, Radio, Receipt, Search, Settings, Store, TicketPercent, User, Video, Compass,
 } from "lucide-react";
 import { Logo } from "./site";
 import { Avatar, cx } from "./ui";
@@ -16,27 +16,21 @@ type Group = { label: string; icon: React.ElementType; items: { label: string; h
 
 const STUDIO_MAIN: Item[] = [
   { label: "Dialogues", href: "/studio/dialogues", icon: Video },
-  { label: "Calendar", href: "/studio/calendar", icon: CalendarDays },
-  { label: "Onboarding", href: "/studio/onboarding", icon: LayoutGrid },
   { label: "Masterclasses", href: "/studio/masterclasses", icon: MonitorPlay },
   { label: "Live Sessions", href: "/studio/live-sessions", icon: Radio },
   { label: "Programmes", href: "/studio/programmes", icon: BookOpen },
   { label: "Showcase", href: "/studio/showcase", icon: Store, badge: "Live" },
 ];
 const STUDIO_BUSINESS: Item[] = [
-  { label: "Fellows", href: "/studio/fellows", icon: Users },
   { label: "Agreements", href: "/studio/agreements", icon: FileSignature },
   { label: "Privileges", href: "/studio/privileges", icon: TicketPercent },
   { label: "Enrolments", href: "/studio/enrolments", icon: Receipt },
-  { label: "Transactions", href: "/studio/transactions", icon: CreditCard },
 ];
-const STUDIO_GROUPS: Group[] = [
-  { label: "Membership", icon: Briefcase, items: [{ label: "Billing", href: "/studio/membership" }, { label: "Plans", href: "/studio/plans" }, { label: "Tax Statements", href: "/studio/tax-statements" }] },
-  { label: "Concierge Mail", icon: Mail, items: [{ label: "Email Automation", href: "/studio/concierge-mail" }] },
-];
+// Only what the real app has switched on (NEXT_PUBLIC_FEATURES). Its hidden modules (Get Started, Customers,
+// Payments, Billing & Plans, Automation) are left out here too; their pages still exist but no menu points to them.
+const STUDIO_GROUPS: Group[] = [];
 
 const STUDIO_TABS = [
-  { label: "Studio", href: "/studio/onboarding" },
   { label: "Circle", href: "/studio/circle" },
   { label: "Correspondence", href: "/studio/correspondence", dot: true },
   { label: "Programmes", href: "/studio/programmes" },
@@ -92,7 +86,7 @@ function TopBar({ mode }: { mode: "studio" | "journey" }) {
                 </>
               )}
               {mode === "studio" && <Link href="/journey/circle" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-soft hover:bg-white/5"><Compass size={15} /> View as Fellow</Link>}
-              {mode === "journey" && <Link href="/studio/onboarding" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-soft hover:bg-white/5"><Compass size={15} /> View as Legend</Link>}
+              {mode === "journey" && <Link href="/studio/dialogues" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-soft hover:bg-white/5"><Compass size={15} /> View as Legend</Link>}
               <Link href="/login" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-soft hover:bg-white/5"><LogOut size={15} /> Sign out</Link>
             </div>
           )}
@@ -161,10 +155,15 @@ function Sidebar() {
         <div className="my-4 h-px bg-line" />
         {!collapsed && <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-muted">Practice</p>}
         <div className="space-y-0.5">{STUDIO_BUSINESS.map((i) => <NavLink key={i.href} item={i} collapsed={collapsed} />)}</div>
-        <div className="my-4 h-px bg-line" />
-        <div className="space-y-0.5">{STUDIO_GROUPS.map((g) => <GroupLink key={g.label} g={g} collapsed={collapsed} />)}</div>
+        {STUDIO_GROUPS.length > 0 && (
+          <>
+            <div className="my-4 h-px bg-line" />
+            <div className="space-y-0.5">{STUDIO_GROUPS.map((g) => <GroupLink key={g.label} g={g} collapsed={collapsed} />)}</div>
+          </>
+        )}
       </div>
       <div className="space-y-0.5 border-t border-line px-3 py-3">
+        <NavLink item={{ label: "Calendar", href: "/studio/calendar", icon: CalendarDays }} collapsed={collapsed} />
         <NavLink item={{ label: "Vault", href: "/studio/vault", icon: HardDrive }} collapsed={collapsed} />
         <NavLink item={{ label: "Settings", href: "/studio/settings", icon: Settings }} collapsed={collapsed} />
         <button onClick={() => setCollapsed(!collapsed)} className="flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-[13px] text-muted hover:text-white">
@@ -184,7 +183,7 @@ function ViewStrip({ mode }: { mode: "studio" | "journey" }) {
       <span>
         Demo · You are viewing as <b>{teach ? "Teacher (Legend)" : "Learner (Fellow)"}</b>
       </span>
-      <Link href={teach ? "/journey/circle" : "/studio/onboarding"} className="rounded-md bg-black/25 px-2.5 py-0.5 font-semibold hover:bg-black/40">
+      <Link href={teach ? "/journey/circle" : "/studio/dialogues"} className="rounded-md bg-black/25 px-2.5 py-0.5 font-semibold hover:bg-black/40">
         Switch to {teach ? "Learner" : "Teacher"} view
       </Link>
       <Link href="/" className="underline underline-offset-2 hover:text-white/80">Back to website</Link>
