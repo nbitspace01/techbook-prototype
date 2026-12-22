@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Check } from "lucide-react";
 import { initials } from "@/lib/data";
 
 import { cx } from "@/lib/cx";
@@ -31,7 +32,55 @@ export function Button({ children, href, variant = "accent", size = "md", classN
     className,
   );
   if (href) return <Link href={href} onClick={(e) => scrollToHash(e, href)} className={cls}>{children}</Link>;
-  return <button type={type} onClick={onClick} className={cls}>{children}</button>;
+  // A button with no action of its own still answers, as it would in the real app (nothing is saved: there is no backend)
+  const act = onClick ?? (type === "submit" ? undefined : (e: React.MouseEvent<HTMLButtonElement>) => demoAction(e.currentTarget));
+  return <button type={type} onClick={act} className={cls}>{children}</button>;
+}
+
+/** What a button without its own action does: copy links, and say what happened in a short message */
+export function demoAction(el: HTMLElement) {
+  const label = (el.textContent || el.getAttribute("aria-label") || el.title || "").trim().toLowerCase();
+  if (label.includes("copy") || label.includes("share")) {
+    navigator.clipboard?.writeText(window.location.origin + "/legends/arjun-menon").catch(() => {});
+    return notify("Link copied");
+  }
+  const said: [string, string][] = [
+    ["save", "Saved"], ["play", "Playing the lesson"], ["new room", "Room created"], ["more options", "Edit · Duplicate · Delete"],
+    ["add lesson", "Lesson added"], ["notifications", "No new notifications"], ["add image", "Choose an image"], ["attach", "Choose a file"],
+    ["emoji", "Emoji picker opened"], ["share", "Link copied"], ["view", "Opening preview"], ["download", "Download started"], ["invoice", "Invoice downloaded"], ["refund", "Refund started"],
+    ["invite", "Invite sent"], ["upload", "Upload started"], ["change photo", "Photo updated"], ["delete", "Deleted"],
+    ["post", "Posted"], ["send for approval", "Sent to the Legend for approval"], ["join", "Joining the session…"],
+    ["add to calendar", "Added to your calendar"], ["reschedule", "Reschedule request sent"], ["add module", "Module added"],
+    ["connect", "Connected"], ["edit", "Opened for editing"], ["choose", "Plan selected"], ["upgrade", "Plan selected"],
+    ["current plan", "This is your current plan"], ["preview", "Opening preview"], ["open", "Opened"],
+  ];
+  notify(said.find(([k]) => label.includes(k))?.[1] ?? "Done");
+}
+
+// A small message at the bottom of the screen ("Saved", "Link copied"…), from anywhere
+const listeners = new Set<(m: string) => void>();
+export function notify(message: string) {
+  listeners.forEach((l) => l(message));
+}
+export function Toaster() {
+  const [msg, setMsg] = useState<{ text: string; n: number } | null>(null);
+  useEffect(() => {
+    const on = (text: string) => setMsg((m) => ({ text, n: (m?.n ?? 0) + 1 }));
+    listeners.add(on);
+    return () => void listeners.delete(on);
+  }, []);
+  useEffect(() => {
+    if (!msg) return;
+    const t = setTimeout(() => setMsg(null), 2400);
+    return () => clearTimeout(t);
+  }, [msg]);
+  if (!msg) return null;
+  return (
+    <div key={msg.n} role="status" className="fixed bottom-6 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-2 rounded-[10px] border border-line-strong bg-card-2 px-4 py-3 text-sm font-semibold text-white shadow-2xl">
+      <span className="grid h-5 w-5 place-items-center rounded-full bg-accent"><Check size={12} /></span>
+      {msg.text}
+    </div>
+  );
 }
 
 /**

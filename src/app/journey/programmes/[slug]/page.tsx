@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { ArrowLeft, CheckCircle2, Circle as Dot, Download, Play } from "lucide-react";
 import { KIND_ICON } from "@/components/spec-icons";
-import { Avatar, Button, cx } from "@/components/ui";
+import { Avatar, Button, cx, demoAction } from "@/components/ui";
 import { mentorOf, programme } from "@/lib/data";
 
 export default function Player() {
@@ -49,7 +49,7 @@ export default function Player() {
       <section>
         <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-xl border border-line-strong" style={{ background: `radial-gradient(80% 80% at 50% 30%, ${m.tone}, #0a0a0a)` }}>
           {l.kind === "Video" || l.kind === "Live" || l.kind === "Case" ? (
-            <button className="flex h-20 w-20 items-center justify-center rounded-full bg-accent text-white shadow-[0_0_40px_rgba(183,90,68,0.6)]"><Play size={30} fill="white" /></button>
+            <button title="Play" onClick={(e) => demoAction(e.currentTarget)} className="flex h-20 w-20 items-center justify-center rounded-full bg-accent text-white shadow-[0_0_40px_rgba(183,90,68,0.6)]"><Play size={30} fill="white" /></button>
           ) : (
             <div className="text-center"><I size={40} className="mx-auto text-accent" /><Button size="sm" variant="dark" className="mt-4"><Download size={14} /> Download</Button></div>
           )}

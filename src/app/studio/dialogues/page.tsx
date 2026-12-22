@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Video, Phone, Copy, MoreHorizontal, Plus } from "lucide-react";
-import { Button, Card, Drawer, Field, PageHeader, inputCls } from "@/components/ui";
+import { Button, Card, Drawer, Field, PageHeader, inputCls, demoAction } from "@/components/ui";
 import { DIALOGUES, inr } from "@/lib/data";
 
 export default function Dialogues() {
@@ -16,7 +16,7 @@ export default function Dialogues() {
           <Card key={d.id} className="p-6">
             <div className="flex items-start justify-between">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-soft text-accent-hover">{d.kind === "Video call" ? <Video size={18} /> : <Phone size={18} />}</span>
-              <button className="text-muted hover:text-white"><MoreHorizontal size={18} /></button>
+              <button title="More options" onClick={(e) => demoAction(e.currentTarget)} className="text-muted hover:text-white"><MoreHorizontal size={18} /></button>
             </div>
             <p className="mt-4 text-lg font-semibold text-white">{d.title}</p>
             <p className="mt-1 text-sm text-soft">{d.kind} · {d.mins} min</p>

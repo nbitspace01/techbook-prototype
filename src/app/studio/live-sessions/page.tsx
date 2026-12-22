@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Radio, MoreHorizontal, Plus, Users } from "lucide-react";
-import { Badge, Button, Drawer, Field, PageHeader, inputCls } from "@/components/ui";
+import { Badge, Button, Drawer, Field, PageHeader, inputCls, demoAction } from "@/components/ui";
 import { LIVE_SESSIONS } from "@/lib/data";
 
 export default function LiveSessions() {
@@ -26,7 +26,7 @@ export default function LiveSessions() {
             {s.state === "today" && <Badge tone="ok">Today</Badge>}
             {s.state === "tomorrow" && <Badge tone="cyan">Tomorrow</Badge>}
             {s.state === "none" && <Badge>Nothing scheduled</Badge>}
-            <button className="text-muted hover:text-white"><MoreHorizontal size={18} /></button>
+            <button title="More options" onClick={(e) => demoAction(e.currentTarget)} className="text-muted hover:text-white"><MoreHorizontal size={18} /></button>
           </div>
         ))}
       </div>

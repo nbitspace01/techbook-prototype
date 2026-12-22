@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { ArrowLeft, GripVertical, Plus, Check, Upload, CheckCircle2 } from "lucide-react";
 import { KIND_ICON } from "@/components/spec-icons";
-import { Avatar, Badge, Button, Card, Field, Search, Table, cx, inputCls } from "@/components/ui";
+import { Avatar, Badge, Button, Card, Field, Search, Table, cx, inputCls, demoAction } from "@/components/ui";
 import { FELLOWS, inr, programme } from "@/lib/data";
 
 const STEPS = ["Curriculum", "Landing page", "Pricing", "Fellows"] as const;
@@ -70,7 +70,7 @@ export default function Editor() {
                     </div>
                   );
                 })}
-                <button className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-accent-hover"><Plus size={15} /> Add lesson</button>
+                <button onClick={(e) => demoAction(e.currentTarget)} className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-accent-hover"><Plus size={15} /> Add lesson</button>
               </div>
             </Card>
           ))}

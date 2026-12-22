@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Plus, Send, Users, Info } from "lucide-react";
-import { Avatar, Badge, Button, cx } from "@/components/ui";
+import { Avatar, Badge, Button, cx, demoAction } from "@/components/ui";
 import { MESSAGES, ROOMS } from "@/lib/data";
 
 export default function Correspondence() {
@@ -21,7 +21,7 @@ export default function Correspondence() {
       <aside className="flex flex-col border-r border-line">
         <div className="flex items-center justify-between p-4">
           <h1 className="font-display text-2xl uppercase text-white">Correspondence</h1>
-          <button className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white" title="New room"><Plus size={16} /></button>
+          <button onClick={(e) => demoAction(e.currentTarget)} className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white" title="New room"><Plus size={16} /></button>
         </div>
         <div className="mx-4 mb-3 flex rounded-[10px] bg-card-2 p-1 text-[13px]">
           {(["room", "chat"] as const).map((k) => (

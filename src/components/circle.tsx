@@ -3,7 +3,7 @@
 // Circle: the community. Channels on the left; "All" is the feed across channels.
 import { useState } from "react";
 import { Heart, MessageSquare, Pin, Image as ImageIcon, Paperclip, Smile, Plus, MoreHorizontal, Hash } from "lucide-react";
-import { Avatar, Badge, Button, Drawer, Field, cx, inputCls } from "./ui";
+import { Avatar, Badge, Button, Drawer, Field, cx, inputCls, demoAction } from "./ui";
 import { CHANNELS, POSTS } from "@/lib/data";
 
 export function Circle({ mode }: { mode: "studio" | "journey" }) {
@@ -36,7 +36,7 @@ export function Circle({ mode }: { mode: "studio" | "journey" }) {
             <textarea rows={2} placeholder="What's on your mind?" className="flex-1 resize-none bg-transparent pt-2 text-sm text-white placeholder:text-muted outline-none" />
           </div>
           <div className="mt-3 flex items-center gap-1 border-t border-line pt-3">
-            {[ImageIcon, Paperclip, Smile].map((I, i) => <button key={i} className="flex h-8 w-8 items-center justify-center rounded-lg text-muted hover:bg-white/5 hover:text-white"><I size={16} /></button>)}
+            {([[ImageIcon, "Add image"], [Paperclip, "Attach file"], [Smile, "Emoji"]] as const).map(([I, t], i) => <button key={i} title={t} onClick={(e) => demoAction(e.currentTarget)} className="flex h-8 w-8 items-center justify-center rounded-lg text-muted hover:bg-white/5 hover:text-white"><I size={16} /></button>)}
             {mode === "studio" && <span className="ml-2 rounded-md bg-card-2 px-2 py-1 text-[12px] text-soft">Audience: All agreements</span>}
             <Button size="sm" className="ml-auto">{mode === "journey" ? "Send for approval" : "Post"}</Button>
           </div>
@@ -51,7 +51,7 @@ export function Circle({ mode }: { mode: "studio" | "journey" }) {
                   <p className="text-[12px] text-muted">{p.time} · #{CHANNELS.find((c) => c.id === p.channel)?.name}</p>
                 </div>
                 {p.pinned && <Pin size={15} className="text-accent" />}
-                <button className="text-muted hover:text-white"><MoreHorizontal size={18} /></button>
+                <button title="More options" onClick={(e) => demoAction(e.currentTarget)} className="text-muted hover:text-white"><MoreHorizontal size={18} /></button>
               </div>
               <h3 className="mt-4 text-lg font-semibold text-white">{p.title}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-soft">{p.body}</p>

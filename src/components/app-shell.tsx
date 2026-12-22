@@ -8,7 +8,7 @@ import {
   LogOut, MonitorPlay, Radio, Receipt, Search, Settings, Store, TicketPercent, User, Video,
 } from "lucide-react";
 import { Logo } from "./site";
-import { Avatar, cx } from "./ui";
+import { Avatar, cx, demoAction } from "./ui";
 import { FELLOW, ME } from "@/lib/data";
 
 // The Legend whose Fellow the demo learner is: Sign out takes them back to that Legend's log in, as the real app's students
@@ -66,7 +66,7 @@ function TopBar({ mode }: { mode: "studio" | "journey" }) {
       </nav>
       <div className="flex items-center gap-4">
         {mode === "studio" && (
-          <button className="relative flex h-9 w-9 items-center justify-center rounded-full bg-card-2 text-white">
+          <button title="Notifications" onClick={(e) => demoAction(e.currentTarget)} className="relative flex h-9 w-9 items-center justify-center rounded-full bg-card-2 text-white">
             <Bell size={16} />
             <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-accent" />
           </button>
