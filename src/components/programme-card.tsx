@@ -7,7 +7,7 @@ export function ProgrammeCard({ p }: { p: Programme }) {
   const m = mentorOf(p.mentor);
   return (
     <Link href={`/programmes/${p.slug}`} className="group relative block overflow-hidden rounded-[18px] border border-line bg-card-2">
-      <Portrait name={m.name} tone={m.tone} className="aspect-[4/5] w-full transition-transform duration-500 group-hover:scale-[1.03]" big />
+      <Portrait name={m.name} tone={m.tone} className="aspect-[4/5] w-full transition-transform duration-500 group-hover:scale-[1.03]" big high />
       {p.isNew && <span className="absolute left-4 top-4 rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-black">New</span>}
       <div className="fade-bottom absolute inset-x-0 bottom-0 h-3/4" />
       <div className="absolute inset-x-0 bottom-0 p-6 text-center">

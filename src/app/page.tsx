@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, Plus, Minus, Info, MapPin } from "lucide-rea
 import { SiteShell } from "@/components/site";
 import { SPEC_ICON } from "@/components/spec-icons";
 import { ProgrammeCard } from "@/components/programme-card";
-import { Button, Chip, Eyebrow, LineArt, Portrait, cx, inputCls } from "@/components/ui";
+import { Avatar, Button, Chip, Eyebrow, LineArt, Portrait, cx, inputCls } from "@/components/ui";
 import { FAQS, MENTORS, PROGRAMMES, SPECIALTIES, inr, mentorOf } from "@/lib/data";
 
 const LINES = ["To earn your place in the top 1%", "To become the doctor other doctors refer to", "To build the practice others benchmark"];
@@ -39,24 +39,51 @@ function Hero() {
     const t = setInterval(() => setI((v) => (v + 1) % LINES.length), 2800);
     return () => clearInterval(t);
   }, []);
-  const strip = [...MENTORS, ...MENTORS.slice(0, 2)];
   return (
-    <section className="relative">
-      <div className="flex h-[440px] overflow-hidden">
-        {strip.map((m, k) => (
-          <Portrait key={k} name={m.name} tone={m.tone} className="h-full min-w-[150px] flex-1 border-r border-black" big />
-        ))}
-      </div>
-      <div className="fade-bottom pointer-events-none absolute inset-x-0 top-0 h-[440px]" />
-      <div className="relative -mt-36 pb-16 text-center">
-        <h1 className="font-display text-[64px] leading-none text-white md:text-[78px]">
+    <section className="relative overflow-hidden">
+      <HeroIris />
+      <div className="relative flex min-h-[620px] flex-col items-center justify-center px-6 pb-14 pt-24 text-center">
+        <h1 className="font-display text-[64px] leading-none text-white md:text-[84px]">
           Become <span className="text-accent">Legendary</span>
         </h1>
-        <p className="mt-2 font-display text-[30px] uppercase tracking-wide text-white md:text-[38px]">Learn from the Legends</p>
-        <p key={i} className="mt-4 h-6 text-[17px] text-soft transition-opacity">{LINES[i]}</p>
-        <Button href="#programmes" size="lg" className="mt-7">Begin Your Journey</Button>
+        <p className="mt-2 font-display text-[30px] uppercase tracking-wide text-white md:text-[40px]">Learn from the Legends</p>
+        <p key={i} className="mt-4 h-6 text-[17px] text-soft">{LINES[i]}</p>
+        <Button href="#programmes" size="lg" className="mt-8">Begin Your Journey</Button>
+        <div className="mt-14 flex flex-wrap justify-center gap-x-6 gap-y-3">
+          {MENTORS.map((m) => (
+            <span key={m.handle} className="flex items-center gap-2 text-[13px] text-soft">
+              <Avatar name={m.name} tone={m.tone} size={28} />
+              {m.name} <span className="text-muted">· {m.specialty}</span>
+            </span>
+          ))}
+        </div>
       </div>
     </section>
+  );
+}
+
+const r2 = (n: number) => Math.round(n * 100) / 100;
+const HERO_LINES = [...Array(120)].map((_, i) => {
+  const a = (i / 120) * Math.PI * 2;
+  const long = i % 6 === 0;
+  return { x1: r2(500 + Math.cos(a) * 150), y1: r2(500 + Math.sin(a) * 150), x2: r2(500 + Math.cos(a) * (long ? 430 : 360)), y2: r2(500 + Math.sin(a) * (long ? 430 : 360)), hot: i % 15 === 0 };
+});
+
+/** Large, slowly turning iris drawn in fine lines behind the headline */
+function HeroIris() {
+  return (
+    <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <div className="absolute h-[520px] w-[520px] rounded-full bg-accent/20 blur-[120px]" />
+      <svg viewBox="0 0 1000 1000" className="h-[900px] w-[900px] max-w-none animate-[spin_160s_linear_infinite] opacity-70" aria-hidden>
+        <circle cx="500" cy="500" r="470" fill="none" stroke="#ffffff" strokeOpacity="0.05" />
+        <circle cx="500" cy="500" r="430" fill="none" stroke="#ffffff" strokeOpacity="0.08" />
+        {HERO_LINES.map((l, i) => (
+          <line key={i} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke={l.hot ? "#b75a44" : "#ffffff"} strokeOpacity={l.hot ? 0.8 : 0.1} strokeWidth="1" />
+        ))}
+        <circle cx="500" cy="500" r="150" fill="none" stroke="#b75a44" strokeOpacity="0.6" strokeWidth="1.2" />
+      </svg>
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-black" />
+    </div>
   );
 }
 

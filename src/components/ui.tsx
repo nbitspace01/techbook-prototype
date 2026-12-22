@@ -120,23 +120,33 @@ export function DisplayTitle({ white, accent, className }: { white: string; acce
   );
 }
 
-/** Stand-in portrait: a lit head-and-shoulders silhouette in the Legend's tone, with a small monogram */
-export function Portrait({ name, tone, className, big }: { name: string; tone: string; className?: string; big?: boolean }) {
-  const id = "g" + initials(name) + tone.slice(1);
+const r2 = (n: number) => Math.round(n * 100) / 100;
+// Fine radial lines of the iris, worked out once (rounded so server and browser agree)
+const IRIS = [...Array(48)].map((_, i) => {
+  const a = (i / 48) * Math.PI * 2;
+  return { x1: r2(100 + Math.cos(a) * 30), y1: r2(105 + Math.sin(a) * 30), x2: r2(100 + Math.cos(a) * (i % 4 === 0 ? 66 : 56)), y2: r2(105 + Math.sin(a) * (i % 4 === 0 ? 66 : 56)), hot: i % 8 === 0 };
+});
+
+/**
+ * Stand-in for a Legend's photo: no figure, just their monogram at the centre of a fine iris
+ * (copper ring, radial lines) on a soft wash of their tone. Swap for real photos later.
+ */
+export function Portrait({ name, tone, className, big, high }: { name: string; tone: string; className?: string; big?: boolean; high?: boolean }) {
   return (
-    <div className={cx("relative overflow-hidden", className)} style={{ background: `radial-gradient(120% 90% at 50% 20%, ${tone} 0%, #141414 60%, #0a0a0a 100%)` }}>
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 200 260" preserveAspectRatio="xMidYMax slice">
-        <defs>
-          <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#ffffff" stopOpacity="0.04" />
-          </linearGradient>
-        </defs>
-        <ellipse cx="100" cy="98" rx="34" ry="41" fill={`url(#${id})`} />
-        <path d="M100 145 C60 145, 26 170, 20 260 L180 260 C174 170, 140 145, 100 145 Z" fill={`url(#${id})`} />
-        <path d="M84 150 L100 190 L116 150" fill="none" stroke="#ffffff" strokeOpacity="0.18" strokeWidth="1" />
+    <div className={cx("relative overflow-hidden", className)} style={{ background: `radial-gradient(90% 70% at 50% 38%, ${tone} 0%, #121212 62%, #0a0a0a 100%)` }}>
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden>
+        <g transform={high ? "translate(0,-28)" : undefined}>
+        <circle cx="100" cy="105" r="80" fill="none" stroke="#ffffff" strokeOpacity="0.06" strokeWidth="0.6" />
+        <circle cx="100" cy="105" r="66" fill="none" stroke="#ffffff" strokeOpacity="0.12" strokeWidth="0.6" />
+        {IRIS.map((l, i) => (
+          <line key={i} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke={l.hot ? "#b75a44" : "#ffffff"} strokeOpacity={l.hot ? 0.9 : 0.18} strokeWidth="0.6" />
+        ))}
+        <circle cx="100" cy="105" r="30" fill="#0a0a0a" fillOpacity="0.55" stroke="#b75a44" strokeWidth="0.9" />
+        <text x="100" y="105" textAnchor="middle" dominantBaseline="central" fill="#ffffff" fillOpacity="0.92" fontSize={big ? 22 : 20} style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>
+          {initials(name)}
+        </text>
+        </g>
       </svg>
-      <div className={cx("absolute left-3 top-3 font-serif text-white/55", big ? "text-sm" : "text-[11px]")}>{initials(name)}</div>
     </div>
   );
 }
