@@ -1,24 +1,19 @@
 "use client";
 
-// Enrolments (was Sales): every sign-up and payment, with filters, invoices and refunds.
-import { useState } from "react";
-import { Download, FileText, RotateCcw } from "lucide-react";
-import { Badge, Button, PageHeader, Search, Select, Stat, Table, Tabs } from "@/components/ui";
+// Enrolments (was Sales): every sign-up and payment, with filters, download and refunds. Only what the real app has
+// finished: its "Withdraw money" tab and invoices are still "coming soon" there, so they are left out here.
+import { Download, RotateCcw } from "lucide-react";
+import { Badge, Button, PageHeader, Search, Select, Stat, Table } from "@/components/ui";
 import { TRANSACTIONS, inr } from "@/lib/data";
 
 const tone = (s: string) => (s === "Success" ? "ok" : s === "Failed" ? "danger" : s === "Refunded" ? "warn" : "muted") as "ok";
 
 export default function Enrolments() {
-  const [tab, setTab] = useState("tx");
   const total = TRANSACTIONS.filter((t) => t.status === "Success").reduce((a, t) => a + t.amount, 0);
   return (
     <div className="max-w-[1180px]">
       <PageHeader eyebrow="Practice" title="Enrolments" sub="Every enrolment and payment across your offerings." />
-      <Tabs tabs={[{ id: "tx", label: "Enrolments" }, { id: "wd", label: "Withdraw money" }]} value={tab} onChange={setTab} />
-      {tab === "wd" ? (
-        <p className="mt-10 rounded-xl border border-dashed border-line-strong p-12 text-center text-soft">Withdrawals are coming soon.</p>
-      ) : (
-        <>
+      <>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             <Stat label="Total enrolment value" value={inr(total)} note="This period" />
             <Stat label="Successful enrolments" value={String(TRANSACTIONS.filter((t) => t.status === "Success").length)} note="This period" />
@@ -40,12 +35,11 @@ export default function Enrolments() {
                 t.offering,
                 <Badge key="s" tone={tone(t.status)}>{t.status}</Badge>,
                 t.amount ? inr(t.amount) : "Free",
-                <span key="a" className="flex gap-1"><Button size="sm" variant="ghost"><FileText size={14} /> Invoice</Button>{t.status === "Success" && <Button size="sm" variant="ghost"><RotateCcw size={14} /> Refund</Button>}</span>,
+                <span key="a" className="flex gap-1">{t.status === "Success" && <Button size="sm" variant="ghost"><RotateCcw size={14} /> Refund</Button>}</span>,
               ])}
             />
           </div>
-        </>
-      )}
+      </>
     </div>
   );
 }
