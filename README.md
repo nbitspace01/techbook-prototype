@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Masters of Practice: UI prototype
 
-## Getting Started
+A clickable front-end prototype of the Masters of Practice platform. It uses sample data only: there is no backend or database, and nothing you type is saved.
 
-First, run the development server:
+## Run it locally
 
-```bash
+```
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Screens
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Public site**
+- `/`: home (hero, pillars, programmes, Practice Outlook, the way in, FAQ)
+- `/programmes`, `/programmes/[slug]`: all programmes, and one programme
+- `/masters`, `/masters/[handle]`: the Masters, and one Master's Showcase page
+- `/enrol/[slug]`: apply and enrol
+- `/login`, `/register`: log in (choose "I'm a Master" to open the Studio) and sign up
 
-## Learn More
+**Mentor Studio** (`/studio`): for the Master
+- Offerings: Dialogues, Calendar, Onboarding, Masterclasses, Live Sessions, Programmes (with editor), Showcase
+- Practice: Fellows, Agreements, Privileges, Enrolments, Transactions
+- Membership: Billing, Plans, Tax Statements · Concierge Mail · Vault · Settings
+- Top bar: Circle (community) and Correspondence (messages)
 
-To learn more about Next.js, take a look at the following resources:
+**My Journey** (`/journey`): for the Fellow
+- Circle, Programmes (with lesson player), Live Sessions, Transactions, Profile
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Names used in the prototype
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Platform term | Prototype name |
+|---|---|
+| Creator | Master / Mentor Studio |
+| Student | Fellow |
+| Course | Programme |
+| Live class | Live Session |
+| Webinar | Masterclass |
+| 1:1 call | Dialogue |
+| Storefront | Showcase |
+| Contract | Agreement |
+| Coupon | Privilege |
+| Sales | Enrolments |
+| Feed / Community | Circle |
+| Messages | Correspondence |
+| Billing & Plans | Membership |
+| Email automation | Concierge Mail |
+| Cloud storage | Vault |
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All people, programmes and figures are fictional.
