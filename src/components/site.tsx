@@ -56,8 +56,8 @@ export function SiteHeader() {
           <span title="Ask a Legend: coming soon" className="flex h-10 w-10 items-center justify-center rounded-full bg-card-2 text-accent-hover">
             <Sparkles size={17} />
           </span>
-          <Link href="/login" aria-label="Log in or create an account" className="ml-3 text-white/90 hover:text-white">
-            <User size={20} />
+          <Link href="/login" className="ml-3 inline-flex items-center gap-2 rounded-[10px] bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-hover">
+            <User size={16} /> Log in
           </Link>
         </div>
         <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">

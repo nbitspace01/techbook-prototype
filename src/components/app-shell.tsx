@@ -176,9 +176,26 @@ function Sidebar() {
   );
 }
 
+/** Thin strip at the very top: which view this is, and a one-click switch */
+function ViewStrip({ mode }: { mode: "studio" | "journey" }) {
+  const teach = mode === "studio";
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-accent px-4 py-1.5 text-[13px] text-white">
+      <span>
+        Demo · You are viewing as <b>{teach ? "Teacher (Legend)" : "Learner (Fellow)"}</b>
+      </span>
+      <Link href={teach ? "/journey/circle" : "/studio/onboarding"} className="rounded-md bg-black/25 px-2.5 py-0.5 font-semibold hover:bg-black/40">
+        Switch to {teach ? "Learner" : "Teacher"} view
+      </Link>
+      <Link href="/" className="underline underline-offset-2 hover:text-white/80">Back to website</Link>
+    </div>
+  );
+}
+
 export function StudioShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen">
+      <ViewStrip mode="studio" />
       <TopBar mode="studio" />
       <div className="flex">
         <Sidebar />
@@ -191,6 +208,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
 export function JourneyShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen">
+      <ViewStrip mode="journey" />
       <TopBar mode="journey" />
       <main className="mx-auto max-w-[1200px] px-6 py-10">{children}</main>
     </div>
