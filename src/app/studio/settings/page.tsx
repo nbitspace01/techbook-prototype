@@ -36,7 +36,7 @@ export default function Settings() {
               </Card>
               <Card className="space-y-4 p-6">
                 <p className="font-semibold text-white">Sign-in details</p>
-                <Field label="Email"><div className="flex items-center gap-3"><input className={inputCls} defaultValue="arjun@mastersofpractice.in" /><Badge tone="ok">Verified</Badge></div></Field>
+                <Field label="Email"><div className="flex items-center gap-3"><input className={inputCls} defaultValue="arjun@legendsofmedicine.com" /><Badge tone="ok">Verified</Badge></div></Field>
                 <Field label="Phone number" hint="Changing it needs a one-time code."><div className="flex items-center gap-3"><input className={inputCls} defaultValue="+91 98470 12345" /><Badge tone="ok">Verified</Badge></div></Field>
               </Card>
               <Card className="border-red-500/30 p-6">

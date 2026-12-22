@@ -20,7 +20,7 @@ export default function ProgrammeDetail() {
           <div>
             <Eyebrow>{p.specialty} · Legacy Transfer Programme</Eyebrow>
             <h1 className="mt-4 font-serif text-[52px] leading-[1.05] text-white">{p.title[0]} {p.title[1]}</h1>
-            <p className="mt-3 text-lg text-soft">with <Link href={`/masters/${m.handle}`} className="text-white underline decoration-accent underline-offset-4">{m.name}</Link></p>
+            <p className="mt-3 text-lg text-soft">with <Link href={`/legends/${m.handle}`} className="text-white underline decoration-accent underline-offset-4">{m.name}</Link></p>
             <p className="mt-6 max-w-xl text-soft">{p.summary}</p>
             <div className="mt-8 flex flex-wrap gap-6 text-sm text-soft">
               <span className="flex items-center gap-2"><CalendarDays size={16} className="text-accent" /> {p.months} months</span>
@@ -29,7 +29,7 @@ export default function ProgrammeDetail() {
             </div>
             <div className="mt-9 flex gap-3">
               <Button href={`/enrol/${p.slug}`} size="lg">Apply Now</Button>
-              <Button href={`/masters/${m.handle}`} variant="dark" size="lg">Book a Dialogue</Button>
+              <Button href={`/legends/${m.handle}`} variant="dark" size="lg">Book a Dialogue</Button>
             </div>
           </div>
           <div className="overflow-hidden rounded-[18px] border border-line-strong">

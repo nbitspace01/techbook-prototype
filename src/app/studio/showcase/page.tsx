@@ -5,7 +5,7 @@ import { Button, Card, Field, PageHeader, Toggle, inputCls } from "@/components/
 import { ME } from "@/lib/data";
 
 export default function ShowcaseSettings() {
-  const link = `mastersofpractice.in/${ME.handle}`;
+  const link = `legendsofmedicine.com/${ME.handle}`;
   return (
     <div className="max-w-[1080px]">
       <PageHeader eyebrow="Offerings" title="Your Showcase" sub="Everything you offer, in one link." />
@@ -15,8 +15,8 @@ export default function ShowcaseSettings() {
           <p className="mt-1 font-serif text-xl text-white">{link}</p>
         </div>
         <Button variant="dark" size="sm"><Copy size={14} /> Copy link</Button>
-        <Button variant="dark" size="sm" href={`/masters/${ME.handle}`}><ExternalLink size={14} /> Open your page</Button>
-        <Button size="sm" href={`/masters/${ME.handle}`}><Eye size={14} /> Preview</Button>
+        <Button variant="dark" size="sm" href={`/legends/${ME.handle}`}><ExternalLink size={14} /> Open your page</Button>
+        <Button size="sm" href={`/legends/${ME.handle}`}><Eye size={14} /> Preview</Button>
       </Card>
 
       <h2 className="mt-10 text-lg font-extrabold text-white">What appears on your Showcase</h2>

@@ -1,6 +1,6 @@
 "use client";
 
-// The Master's Showcase: their public page listing every offering (was the creator storefront).
+// The Legend's Showcase: their public page listing every offering (was the creator storefront).
 import { useState } from "react";
 import { useParams } from "next/navigation";
 import { Video, Phone, Radio, Presentation, GraduationCap, Quote } from "lucide-react";
@@ -15,9 +15,9 @@ export default function Showcase() {
   const [more, setMore] = useState(false);
   const offerings = [
     ...PROGRAMMES.filter((p) => p.mentor === m.handle && p.status === "Published").map((p) => ({ kind: "Programmes", icon: GraduationCap, title: p.title.join(" "), meta: `${p.months} months · cohort of ${p.cohort}`, price: inr(p.price), was: p.was ? inr(p.was) : undefined, cta: "Apply", href: `/programmes/${p.slug}` })),
-    ...DIALOGUES.map((d) => ({ kind: "Dialogues", icon: d.kind === "Video call" ? Video : Phone, title: d.title, meta: `${d.kind} · ${d.mins} min`, price: d.price ? inr(d.price) : "Free", was: undefined, cta: "Pick a time", href: "/enrol/modern-cardiac-practice" })),
-    ...LIVE_SESSIONS.slice(0, 2).map((l) => ({ kind: "Live Sessions", icon: Radio, title: l.title, meta: `Next: ${l.next}`, price: inr(12000), was: undefined, cta: "Join", href: "/enrol/modern-cardiac-practice" })),
-    ...MASTERCLASSES.filter((c) => c.tab === "Upcoming").map((c) => ({ kind: "Masterclasses", icon: Presentation, title: c.title, meta: `${c.date.d} ${c.date.m} · ${c.time}`, price: "Free", was: undefined, cta: "Register", href: "/enrol/modern-cardiac-practice" })),
+    ...DIALOGUES.map((d) => ({ kind: "Dialogues", icon: d.kind === "Video call" ? Video : Phone, title: d.title, meta: `${d.kind} · ${d.mins} min`, price: d.price ? inr(d.price) : "Free", was: undefined, cta: "Pick a time", href: "/enrol/modern-cataract-practice" })),
+    ...LIVE_SESSIONS.slice(0, 2).map((l) => ({ kind: "Live Sessions", icon: Radio, title: l.title, meta: `Next: ${l.next}`, price: inr(12000), was: undefined, cta: "Join", href: "/enrol/modern-cataract-practice" })),
+    ...MASTERCLASSES.filter((c) => c.tab === "Upcoming").map((c) => ({ kind: "Masterclasses", icon: Presentation, title: c.title, meta: `${c.date.d} ${c.date.m} · ${c.time}`, price: "Free", was: undefined, cta: "Register", href: "/enrol/modern-cataract-practice" })),
   ];
   const kinds = ["All", "Programmes", "Dialogues", "Live Sessions", "Masterclasses"];
   const list = offerings.filter((o) => f === "All" || o.kind === f);

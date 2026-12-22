@@ -2,7 +2,7 @@ import { FileText, Film, Image as ImageIcon, Upload } from "lucide-react";
 import { Button, Card, PageHeader, Table } from "@/components/ui";
 
 const FILES = [
-  { n: "Left main stenting: case video.mp4", t: "Video", s: "1.2 GB", d: "12 Dec 2026", i: Film },
+  { n: "Posterior polar cataract: case video.mp4", t: "Video", s: "1.2 GB", d: "12 Dec 2026", i: Film },
   { n: "Practice audit workbook.pdf", t: "PDF", s: "2.4 MB", d: "2 Dec 2026", i: FileText },
   { n: "Referral network map.png", t: "Image", s: "860 KB", d: "28 Nov 2026", i: ImageIcon },
 ];

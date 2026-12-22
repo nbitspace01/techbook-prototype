@@ -43,9 +43,9 @@ function Hero() {
       <div className="fade-bottom pointer-events-none absolute inset-x-0 top-0 h-[440px]" />
       <div className="relative -mt-36 pb-16 text-center">
         <h1 className="font-display text-[64px] leading-none text-white md:text-[78px]">
-          Become <span className="text-accent">Masterful</span>
+          Become <span className="text-accent">Legendary</span>
         </h1>
-        <p className="mt-2 font-display text-[30px] uppercase tracking-wide text-white md:text-[38px]">Learn from the Masters</p>
+        <p className="mt-2 font-display text-[30px] uppercase tracking-wide text-white md:text-[38px]">Learn from the Legends</p>
         <p key={i} className="mt-4 h-6 text-[17px] text-soft transition-opacity">{LINES[i]}</p>
         <Button href="#programmes" size="lg" className="mt-7">Begin Your Journey</Button>
       </div>
@@ -54,17 +54,17 @@ function Hero() {
 }
 
 const PILLARS = [
-  { t: "Exclusive Access,", a: "To the Masters.", b: "The first institution created to give practising doctors direct access to the Masters who shaped their field." },
-  { t: "Not Minutes,", a: "Months with a Master.", b: "The Master comes to know your practice. Each encounter builds on the last, returning to the decisions you face in your clinic." },
-  { t: "Every Session,", a: "Live.", b: "Every session is with the Master, live. Bring your questions, discuss cases and hear their thinking in the moment." },
+  { t: "Exclusive Access,", a: "To the Legends.", b: "The first institution created to give practising doctors direct access to the Legends who shaped their field." },
+  { t: "Not Minutes,", a: "Months with a Legend.", b: "The Legend comes to know your practice. Each encounter builds on the last, returning to the decisions you face in your clinic." },
+  { t: "Every Session,", a: "Live.", b: "Every session is with the Legend, live. Bring your questions, discuss cases and hear their thinking in the moment." },
   { t: "Stay,", a: "in Practice.", b: "The journey runs alongside your clinic. You keep caring for patients and building your practice as you learn." },
-  { t: "Your Clinic, Your Patients,", a: "The Masterful Way.", b: "What you develop with a Master returns to the cases you see and the patients in your care." },
+  { t: "Your Clinic, Your Patients,", a: "The Legendary Way.", b: "What you develop with a Legend returns to the cases you see and the patients in your care." },
 ];
 
 function Pillars() {
   return (
     <section className="mx-auto max-w-[1100px] px-6 py-16">
-      <p className="mb-10 text-center font-serif text-[28px] text-white">Making of a Master</p>
+      <p className="mb-10 text-center font-serif text-[28px] text-white">Making of a Legend</p>
       <div className="grid gap-4 md:grid-cols-6">
         {PILLARS.map((p, k) => (
           <div key={k} className={cx("rounded-xl border border-line bg-card p-7", k < 3 ? "md:col-span-2" : "md:col-span-3")}>
@@ -92,7 +92,7 @@ function Programmes() {
       <div className="mx-auto max-w-[1100px] px-6 text-center">
         <h2 className="text-[34px] font-extrabold tracking-tight text-white">Legacy Transfer Programmes</h2>
         <p className="mx-auto mt-5 max-w-3xl text-[17px] leading-relaxed text-soft">
-          Each programme is a methodical, months-long hybrid journey with a Master, built around the high-stakes realities of the specialty and your practice. Every engagement returns to practice; every return deepens the next.
+          Each programme is a methodical, months-long hybrid journey with a Legend, built around the high-stakes realities of the specialty and your practice. Every engagement returns to practice; every return deepens the next.
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           {["All", ...SPECIALTIES].map((s) => (
@@ -113,7 +113,7 @@ function Programmes() {
       </div>
       <div className="mt-10 flex justify-center gap-3">
         <Button href="/programmes">Explore Programmes</Button>
-        <Button href="/masters" variant="dark">Explore Masters</Button>
+        <Button href="/legends" variant="dark">Explore Legends</Button>
       </div>
     </section>
   );
@@ -225,14 +225,14 @@ function ReadyCta() {
 
 function WayIn() {
   const steps = [
-    { k: "Apply", t: "The Pursuit Starts Here.", b: "Share your clinical background and what draws you to the programme. Schedule your Dialogue with the Master." },
-    { k: "Dialogue", t: "Where the Fit Becomes Clear.", b: "Discuss your goals directly with the Master, understand the expectations and see whether it is right for you." },
-    { k: "Journey", t: "The Making Begins.", b: "From here, the programme's structured journey unfolds, guided throughout by the Master." },
+    { k: "Apply", t: "The Pursuit Starts Here.", b: "Share your clinical background and what draws you to the programme. Schedule your Dialogue with the Legend." },
+    { k: "Dialogue", t: "Where the Fit Becomes Clear.", b: "Discuss your goals directly with the Legend, understand the expectations and see whether it is right for you." },
+    { k: "Journey", t: "The Making Begins.", b: "From here, the programme's structured journey unfolds, guided throughout by the Legend." },
   ];
   return (
     <section id="the-way-in" className="mx-auto max-w-[1100px] scroll-mt-24 px-6 py-16 text-center">
       <Eyebrow>The Way In</Eyebrow>
-      <h2 className="mt-3 text-[34px] font-extrabold text-white">Your Path into Masters of Practice</h2>
+      <h2 className="mt-3 text-[34px] font-extrabold text-white">Your Path into Legends of Medicine</h2>
       <div className="mt-10 grid gap-4 text-left md:grid-cols-3">
         {steps.map((s, i) => (
           <div key={s.k} className="relative overflow-hidden rounded-xl border border-line-strong" style={{ background: `linear-gradient(170deg, ${MENTORS[i + 1].tone} 0%, #0b0b0b 70%)` }}>
@@ -256,7 +256,7 @@ function Featured() {
   const m = mentorOf(p.mentor);
   return (
     <section className="mx-auto max-w-[1100px] px-6 py-16">
-      <h2 className="mb-8 text-center text-[30px] font-extrabold text-white">Now, the Masters are closer than they appear</h2>
+      <h2 className="mb-8 text-center text-[30px] font-extrabold text-white">Now, the Legends are closer than they appear</h2>
       <div className="relative grid overflow-hidden rounded-[18px] border border-line md:grid-cols-2">
         <Portrait name={m.name} tone={m.tone} className="min-h-[340px]" big />
         <div className="flex flex-col justify-center bg-card p-10">
@@ -282,7 +282,7 @@ function Possible() {
         <div>
           <Eyebrow>The Recognition</Eyebrow>
           <h3 className="mt-3 font-serif text-[40px] text-white">Among the Few</h3>
-          <p className="mt-4 text-soft">Take your place among a select group of doctors from around the world and carry the depth of judgement and clinical standards of a Master into your own practice.</p>
+          <p className="mt-4 text-soft">Take your place among a select group of doctors from around the world and carry the depth of judgement and clinical standards of a Legend into your own practice.</p>
           <div className="mt-7 flex gap-3">
             <Button href="/programmes">Explore Programmes</Button>
             <Button href="/login" variant="dark">Log in to See Your Name</Button>
@@ -290,7 +290,7 @@ function Possible() {
         </div>
         <div className="rounded-xl bg-gradient-to-br from-[#2a2117] via-[#16120d] to-[#0b0b0b] p-1.5 shadow-2xl">
           <div className="rounded-lg border border-[#b8915a]/40 p-10 text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#c9a46b]">Masters of Practice</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#c9a46b]">Legends of Medicine</p>
             <p className="mt-8 font-script text-[54px] leading-none text-white">Dr. Your Name</p>
             <div className="mx-auto mt-4 h-px w-40 bg-[#c9a46b]/50" />
             <p className="mt-4 font-serif text-lg text-white">Specialty Development Programme</p>

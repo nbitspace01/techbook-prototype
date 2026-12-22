@@ -51,7 +51,7 @@ function TopBar({ mode }: { mode: "studio" | "journey" }) {
   const path = usePathname();
   const [menu, setMenu] = useState(false);
   const tabs = mode === "studio" ? STUDIO_TABS : JOURNEY_TABS;
-  const who = mode === "studio" ? { name: ME.name, email: "arjun@mastersofpractice.in", tone: ME.tone } : { name: FELLOW.name, email: FELLOW.email, tone: "#2f3d4a" };
+  const who = mode === "studio" ? { name: ME.name, email: "arjun@legendsofmedicine.com", tone: ME.tone } : { name: FELLOW.name, email: FELLOW.email, tone: "#2f3d4a" };
   return (
     <header className="sticky top-0 z-30 flex h-[68px] items-center justify-between border-b border-line bg-black/95 px-5 backdrop-blur">
       <Logo />
@@ -92,7 +92,7 @@ function TopBar({ mode }: { mode: "studio" | "journey" }) {
                 </>
               )}
               {mode === "studio" && <Link href="/journey/circle" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-soft hover:bg-white/5"><Compass size={15} /> View as Fellow</Link>}
-              {mode === "journey" && <Link href="/studio/onboarding" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-soft hover:bg-white/5"><Compass size={15} /> View as Master</Link>}
+              {mode === "journey" && <Link href="/studio/onboarding" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-soft hover:bg-white/5"><Compass size={15} /> View as Legend</Link>}
               <Link href="/login" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-soft hover:bg-white/5"><LogOut size={15} /> Sign out</Link>
             </div>
           )}

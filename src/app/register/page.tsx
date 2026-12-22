@@ -39,7 +39,7 @@ export default function Register() {
               <p className="font-semibold text-white">A few more details</p>
               <Field label="Full name"><input className={inputCls} placeholder="Dr. Meera Joshi" /></Field>
               <Field label="Email" hint="We'll confirm this with a code too."><input className={inputCls} placeholder="you@example.com" /></Field>
-              <Field label="Specialty"><input className={inputCls} placeholder="e.g. Cardiology" /></Field>
+              <Field label="Specialty"><input className={inputCls} placeholder="e.g. Cataract & Refractive" /></Field>
               <Button className="w-full" onClick={() => router.push("/journey")}>Create Account</Button>
             </div>
           )}

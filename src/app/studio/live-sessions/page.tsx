@@ -33,7 +33,7 @@ export default function LiveSessions() {
       <Drawer open={open} onClose={() => setOpen(false)} title="New Live Session">
         <div className="space-y-4">
           <Field label="Session name"><input className={inputCls} placeholder="Monthly Case Conference" /></Field>
-          <Field label="Programme"><select className={inputCls}><option>Building a Modern Cardiac Practice</option></select></Field>
+          <Field label="Programme"><select className={inputCls}><option>Building a Modern Cataract Practice</option></select></Field>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Date"><input type="date" className={inputCls} /></Field>
             <Field label="Time"><input type="time" className={inputCls} /></Field>

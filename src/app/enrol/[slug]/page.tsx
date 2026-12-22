@@ -10,7 +10,7 @@ import { inr, mentorOf, programme } from "@/lib/data";
 
 export default function Enrol() {
   const { slug } = useParams<{ slug: string }>();
-  const p = programme(slug) ?? programme("modern-cardiac-practice")!;
+  const p = programme(slug) ?? programme("modern-cataract-practice")!;
   const m = mentorOf(p.mentor);
   const [code, setCode] = useState("");
   const [applied, setApplied] = useState(false);
@@ -67,7 +67,7 @@ export default function Enrol() {
                 <input className={inputCls} placeholder="98765 43210" />
               </div>
             </Field>
-            <Field label="Your current practice"><input className={inputCls} placeholder="e.g. Consultant cardiologist, 6 years, Thrissur" /></Field>
+            <Field label="Your current practice"><input className={inputCls} placeholder="e.g. Consultant ophthalmologist, 6 years, Thrissur" /></Field>
             <Field label="What draws you to this programme?"><textarea rows={3} className={inputCls} /></Field>
             <Field label="Privilege code">
               <div className="flex gap-2">

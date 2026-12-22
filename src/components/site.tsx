@@ -16,9 +16,9 @@ export function Logo({ compact }: { compact?: boolean }) {
       </span>
       {!compact && (
         <span className="leading-tight">
-          <span className="block font-serif text-[17px] text-white">Masters</span>
-          <span className="block font-serif text-[17px] text-white">of Practice</span>
-          <span className="mt-0.5 block border-t border-line-strong pt-0.5 text-[8px] font-semibold uppercase tracking-[0.35em] text-muted">Medicine</span>
+          <span className="block font-serif text-[17px] text-white">Legends</span>
+          <span className="block font-serif text-[17px] text-white">of Medicine</span>
+          <span className="mt-0.5 block border-t border-line-strong pt-0.5 text-[8px] font-semibold uppercase tracking-[0.35em] text-muted">Ophthalmology</span>
         </span>
       )}
     </Link>
@@ -26,7 +26,7 @@ export function Logo({ compact }: { compact?: boolean }) {
 }
 
 const NAV = [
-  { label: "Masters", href: "/masters" },
+  { label: "Legends", href: "/legends" },
   { label: "Programmes", href: "/programmes" },
   { label: "Access", href: "/#the-way-in" },
 ];
@@ -53,7 +53,7 @@ export function SiteHeader() {
           <Link href="/programmes" title="Case Room: practise on a live case" className="flex h-10 w-10 items-center justify-center rounded-full bg-card-2 text-white">
             <Compass size={17} />
           </Link>
-          <span title="Ask a Master: coming soon" className="flex h-10 w-10 items-center justify-center rounded-full bg-card-2 text-accent-hover">
+          <span title="Ask a Legend: coming soon" className="flex h-10 w-10 items-center justify-center rounded-full bg-card-2 text-accent-hover">
             <Sparkles size={17} />
           </span>
           <Link href="/login" aria-label="Log in or create an account" className="ml-3 text-white/90 hover:text-white">
@@ -84,11 +84,11 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-[1280px] gap-10 px-6 py-14 md:grid-cols-4">
         <div className="md:col-span-2">
           <Logo />
-          <p className="mt-5 max-w-sm text-sm text-soft">An institution created to give practising doctors direct, months-long access to the Masters who shaped their field.</p>
+          <p className="mt-5 max-w-sm text-sm text-soft">An institution created to give practising doctors direct, months-long access to the Legends who shaped their field.</p>
         </div>
         <div>
           <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-muted">Explore</p>
-          {["Masters", "Programmes", "Practice Outlook", "Case Room"].map((l) => (
+          {["Legends", "Programmes", "Practice Outlook", "Case Room"].map((l) => (
             <p key={l} className="py-1.5 text-sm text-soft hover:text-white">{l}</p>
           ))}
         </div>
@@ -99,7 +99,7 @@ export function SiteFooter() {
           ))}
         </div>
       </div>
-      <div className="border-t border-line py-6 text-center text-[12px] text-muted">© 2026 Masters of Practice · Prototype with sample data</div>
+      <div className="border-t border-line py-6 text-center text-[12px] text-muted">© 2026 Legends of Medicine · Prototype with sample data</div>
     </footer>
   );
 }

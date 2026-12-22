@@ -47,7 +47,7 @@ export function Circle({ mode }: { mode: "studio" | "journey" }) {
               <div className="flex items-center gap-3">
                 <Avatar name={p.author} tone={p.role === "Mentor" ? "#5b3a2e" : "#2f3d4a"} />
                 <div className="flex-1">
-                  <p className="flex items-center gap-2 text-sm font-semibold text-white">{p.author} {p.role === "Mentor" && <Badge tone="accent">Master</Badge>}</p>
+                  <p className="flex items-center gap-2 text-sm font-semibold text-white">{p.author} {p.role === "Mentor" && <Badge tone="accent">Legend</Badge>}</p>
                   <p className="text-[12px] text-muted">{p.time} · #{CHANNELS.find((c) => c.id === p.channel)?.name}</p>
                 </div>
                 {p.pinned && <Pin size={15} className="text-accent" />}

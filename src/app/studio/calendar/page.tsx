@@ -53,7 +53,7 @@ export default function Calendar() {
           <div className="space-y-5">
             <div className="flex items-center gap-3"><Avatar name={sel.guest} size={48} /><div><p className="font-semibold text-white">{sel.guest}</p><p className="text-sm text-muted">{sel.dialogue}</p></div></div>
             <div className="rounded-xl border border-line p-4 text-sm text-soft">{sel.day} · {sel.time}</div>
-            <div className="space-y-1 text-sm"><p className="text-muted">What they want to discuss</p><p className="text-soft">Building a referral network in a tier-2 city, and whether to start a second cath lab.</p></div>
+            <div className="space-y-1 text-sm"><p className="text-muted">What they want to discuss</p><p className="text-soft">Building a referral network in a tier-2 city, and whether to start a second operating theatre.</p></div>
             <div className="flex gap-2"><Button className="flex-1">Join</Button><Button variant="dark" className="flex-1">Reschedule</Button></div>
           </div>
         )}

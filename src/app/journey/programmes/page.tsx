@@ -3,9 +3,9 @@ import { Button, PageHeader, Portrait, Search } from "@/components/ui";
 import { PROGRAMMES, mentorOf } from "@/lib/data";
 
 const MINE = [
-  { slug: "modern-cardiac-practice", progress: 62 },
+  { slug: "modern-cataract-practice", progress: 62 },
   { slug: "institutions-of-scale", progress: 0 },
-  { slug: "stroke-systems", progress: 100 },
+  { slug: "modern-glaucoma-practice", progress: 100 },
 ];
 
 export default function MyProgrammes() {

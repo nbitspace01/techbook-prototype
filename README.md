@@ -1,6 +1,6 @@
-# Masters of Practice: UI prototype
+# Legends of Medicine: UI prototype
 
-A clickable front-end prototype of the Masters of Practice platform. It uses sample data only: there is no backend or database, and nothing you type is saved.
+A clickable front-end prototype of the Legends of Medicine platform. It uses sample data only: there is no backend or database, and nothing you type is saved.
 
 ## Run it locally
 
@@ -16,11 +16,11 @@ Then open http://localhost:3000.
 **Public site**
 - `/`: home (hero, pillars, programmes, Practice Outlook, the way in, FAQ)
 - `/programmes`, `/programmes/[slug]`: all programmes, and one programme
-- `/masters`, `/masters/[handle]`: the Masters, and one Master's Showcase page
+- `/legends`, `/legends/[handle]`: the Legends, and one Legend's Showcase page
 - `/enrol/[slug]`: apply and enrol
-- `/login`, `/register`: log in (choose "I'm a Master" to open the Studio) and sign up
+- `/login`, `/register`: log in (choose "I'm a Legend" to open the Studio) and sign up
 
-**Mentor Studio** (`/studio`): for the Master
+**Legend Studio** (`/studio`): for the Legend
 - Offerings: Dialogues, Calendar, Onboarding, Masterclasses, Live Sessions, Programmes (with editor), Showcase
 - Practice: Fellows, Agreements, Privileges, Enrolments, Transactions
 - Membership: Billing, Plans, Tax Statements · Concierge Mail · Vault · Settings
@@ -33,7 +33,7 @@ Then open http://localhost:3000.
 
 | Platform term | Prototype name |
 |---|---|
-| Creator | Master / Mentor Studio |
+| Creator | Legend / Legend Studio |
 | Student | Fellow |
 | Course | Programme |
 | Live class | Live Session |

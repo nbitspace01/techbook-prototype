@@ -23,12 +23,12 @@ export default function ProgrammesPage() {
           All <span className="text-accent">Programmes</span>
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-[17px] text-soft">
-          Cohort-based mentorship for practising doctors. Months-long journeys built on real cases, with one Master at the front of the room.
+          Cohort-based mentorship for practising doctors. Months-long journeys built on real cases, with one Legend at the front of the room.
         </p>
         <div className="mx-auto mt-10 flex max-w-xl justify-center gap-16">
           {[
             [String(PROGRAMMES.filter((p) => p.status === "Published").length), "Programmes"],
-            [String(MENTORS.length), "Masters"],
+            [String(MENTORS.length), "Legends"],
             ["Cohort", "Format"],
           ].map(([v, l]) => (
             <div key={l}>

@@ -8,8 +8,8 @@ const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["lati
 const vibes = Great_Vibes({ variable: "--font-vibes", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
-  title: "Masters of Practice",
-  description: "Learn directly from the Masters who shaped their field. Prototype.",
+  title: "Legends of Medicine",
+  description: "Learn directly from the Legends who shaped their field. Prototype.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

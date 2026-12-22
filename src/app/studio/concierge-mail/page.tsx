@@ -24,8 +24,8 @@ export default function ConciergeMail() {
           />
         ) : (
           <Card className="max-w-xl space-y-4 p-6">
-            <Field label="From name"><input className={inputCls} defaultValue="Dr. Arjun Menon · Masters of Practice" /></Field>
-            <Field label="Reply-to email address"><input className={inputCls} defaultValue="arjun@mastersofpractice.in" /></Field>
+            <Field label="From name"><input className={inputCls} defaultValue="Dr. Arjun Menon · Legends of Medicine" /></Field>
+            <Field label="Reply-to email address"><input className={inputCls} defaultValue="arjun@legendsofmedicine.com" /></Field>
             <Button>Save</Button>
           </Card>
         )}

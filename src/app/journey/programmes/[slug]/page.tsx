@@ -10,7 +10,7 @@ import { mentorOf, programme } from "@/lib/data";
 
 export default function Player() {
   const { slug } = useParams<{ slug: string }>();
-  const p = programme(slug) ?? programme("modern-cardiac-practice")!;
+  const p = programme(slug) ?? programme("modern-cataract-practice")!;
   const m = mentorOf(p.mentor);
   const all = p.curriculum.flatMap((s) => s.lessons.map((l) => ({ ...l, section: s.section })));
   const [cur, setCur] = useState(0);
@@ -70,7 +70,7 @@ export default function Player() {
           <div className="flex gap-3"><Avatar name="Dr. Nisha Varma" tone="#2f3d4a" size={32} /><input placeholder="Ask a question about this lesson" className="flex-1 rounded-[10px] border border-line-strong bg-card-2 px-4 py-2 text-sm text-white placeholder:text-muted outline-none" /></div>
           <div className="mt-5 flex gap-3">
             <Avatar name={m.name} tone={m.tone} size={32} />
-            <div><p className="text-sm font-semibold text-white">{m.name} <span className="ml-1 text-[11px] text-accent-hover">Master</span></p><p className="mt-1 text-sm text-soft">Watch minute 14 again before Thursday. That is the decision point we&apos;ll discuss.</p></div>
+            <div><p className="text-sm font-semibold text-white">{m.name} <span className="ml-1 text-[11px] text-accent-hover">Legend</span></p><p className="mt-1 text-sm text-soft">Watch minute 14 again before Thursday. That is the decision point we&apos;ll discuss.</p></div>
           </div>
         </div>
       </section>

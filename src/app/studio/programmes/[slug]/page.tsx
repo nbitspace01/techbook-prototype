@@ -12,7 +12,7 @@ const STEPS = ["Curriculum", "Landing page", "Pricing", "Fellows"] as const;
 
 export default function Editor() {
   const { slug } = useParams<{ slug: string }>();
-  const p = programme(slug) ?? programme("modern-cardiac-practice")!;
+  const p = programme(slug) ?? programme("modern-cataract-practice")!;
   const [step, setStep] = useState<(typeof STEPS)[number]>("Curriculum");
   const [published, setPublished] = useState(p.status === "Published");
   const [live, setLive] = useState(false);

@@ -67,7 +67,7 @@ export default function Correspondence() {
         <div className="flex flex-col items-center text-center">
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-card-3 text-white"><Users size={24} /></span>
           <p className="mt-3 font-semibold text-white">{r.name}</p>
-          <p className="text-[12px] text-muted">6 fellows · 1 Master</p>
+          <p className="text-[12px] text-muted">6 fellows · 1 Legend</p>
         </div>
         <div className="mt-6 space-y-3 text-sm">
           <p className="flex items-center gap-2 text-muted"><Info size={14} /> Room info</p>

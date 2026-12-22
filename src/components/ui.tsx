@@ -104,7 +104,7 @@ export function DisplayTitle({ white, accent, className }: { white: string; acce
   );
 }
 
-/** Stand-in portrait: a lit head-and-shoulders silhouette in the Master's tone, with a small monogram */
+/** Stand-in portrait: a lit head-and-shoulders silhouette in the Legend's tone, with a small monogram */
 export function Portrait({ name, tone, className, big }: { name: string; tone: string; className?: string; big?: boolean }) {
   const id = "g" + initials(name) + tone.slice(1);
   return (

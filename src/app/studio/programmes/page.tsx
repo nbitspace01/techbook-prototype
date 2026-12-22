@@ -50,8 +50,8 @@ export default function StudioProgrammes() {
         })}
       </div>
       <Drawer open={open} onClose={() => setOpen(false)} title="New Programme">
-        <Field label="How about a working title?" hint="You can change it any time."><input className={inputCls} placeholder="e.g. Building a Modern Cardiac Practice" /></Field>
-        <Button className="mt-5 w-full" href="/studio/programmes/modern-cardiac-practice">Create</Button>
+        <Field label="How about a working title?" hint="You can change it any time."><input className={inputCls} placeholder="e.g. Building a Modern Cataract Practice" /></Field>
+        <Button className="mt-5 w-full" href="/studio/programmes/modern-cataract-practice">Create</Button>
       </Drawer>
     </div>
   );
