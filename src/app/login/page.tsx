@@ -3,112 +3,77 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, GraduationCap, Presentation } from "lucide-react";
+import { ChevronRight, GraduationCap, Presentation } from "lucide-react";
 import { Logo } from "@/components/site";
-import { Button, Portrait, inputCls } from "@/components/ui";
-import { MENTORS } from "@/lib/data";
+import { Button, inputCls } from "@/components/ui";
 
-// Demo login: one click to enter as a teacher (Legend) or a learner (Fellow).
-// The real flow (mobile number + 6-digit code) is kept below, folded away.
+// Demo login, styled like the reference: one centred card on black.
+// Two one-click choices to enter, or the mobile number + code flow underneath.
 export default function Login() {
   const router = useRouter();
-  const [showPhone, setShowPhone] = useState(false);
   const [step, setStep] = useState<"id" | "code">("id");
-  const [as, setAs] = useState<"fellow" | "legend">("legend");
 
   const choices = [
-    {
-      who: "legend" as const,
-      icon: Presentation,
-      title: "I teach",
-      tag: "Legend view",
-      text: "Manage your programmes, students, live sessions and payments.",
-      href: "/studio",
-    },
-    {
-      who: "fellow" as const,
-      icon: GraduationCap,
-      title: "I learn",
-      tag: "Fellow view",
-      text: "See your programmes, lessons, live sessions and community.",
-      href: "/journey",
-    },
+    { icon: Presentation, title: "Continue as a Legend", sub: "I teach · manage programmes, fellows and payments", href: "/studio" },
+    { icon: GraduationCap, title: "Continue as a Fellow", sub: "I learn · programmes, live sessions and community", href: "/journey" },
   ];
 
   return (
-    <div className="grid min-h-screen md:grid-cols-2">
-      <div className="relative hidden md:block">
-        <div className="grid h-full grid-cols-3">
-          {MENTORS.map((m) => <Portrait key={m.handle} name={m.name} tone={m.tone} className="h-full border-r border-black" />)}
-        </div>
-        <div className="fade-bottom absolute inset-0" />
-        <div className="absolute bottom-14 left-12 right-12">
-          <h2 className="font-display text-[56px] leading-none text-white">Become <span className="text-accent">Legendary</span></h2>
-          <p className="mt-3 text-soft">Months with a Legend. Every session live.</p>
-        </div>
+    <div className="hero-glow flex min-h-screen flex-col items-center px-5 py-8">
+      <div className="flex justify-center">
+        <Logo />
       </div>
 
-      <div className="flex flex-col px-8 py-10 md:px-16">
-        <Logo />
-        <div className="my-auto w-full max-w-md py-10">
-          <h1 className="font-display text-[44px] uppercase leading-none text-white">Log <span className="text-accent">In</span></h1>
-          <p className="mt-3 text-soft">This is a demo. Choose one to enter. No password needed.</p>
+      <div className="my-auto w-full max-w-[460px] py-10">
+        <div className="rounded-[18px] border border-line bg-[#0b0b0b] p-8 shadow-2xl">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.25em] text-accent">Account</p>
+          <h1 className="mt-2 font-display text-[40px] uppercase leading-none text-white">Log in or sign up</h1>
+          <p className="mt-3 text-sm text-soft">This is a demo. Choose how you want to enter. No password needed.</p>
 
-          <div className="mt-8 space-y-4">
+          <div className="mt-7 space-y-3">
             {choices.map((c) => (
               <button
-                key={c.who}
+                key={c.href}
                 onClick={() => router.push(c.href)}
-                className="group flex w-full items-center gap-5 rounded-[18px] border border-line-strong bg-card p-6 text-left transition-colors hover:border-accent hover:bg-accent-soft"
+                className="group flex w-full items-center gap-4 rounded-[12px] border border-line-strong bg-card-2 px-4 py-3.5 text-left transition-colors hover:border-accent"
               >
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-accent text-white">
-                  <c.icon size={26} />
-                </span>
+                <c.icon size={20} className="shrink-0 text-accent-hover" />
                 <span className="flex-1">
-                  <span className="flex items-center gap-2">
-                    <span className="text-xl font-bold text-white">{c.title}</span>
-                    <span className="rounded-md bg-card-2 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-soft">{c.tag}</span>
-                  </span>
-                  <span className="mt-1 block text-sm text-soft">{c.text}</span>
+                  <span className="block text-[15px] font-semibold text-white">{c.title}</span>
+                  <span className="block text-[12px] text-muted">{c.sub}</span>
                 </span>
-                <ArrowRight className="text-muted transition-transform group-hover:translate-x-1 group-hover:text-white" />
+                <ChevronRight size={18} className="text-muted group-hover:text-white" />
               </button>
             ))}
           </div>
 
-          <div className="mt-8 border-t border-line pt-6">
-            <button onClick={() => setShowPhone(!showPhone)} className="text-sm font-semibold text-muted hover:text-white">
-              {showPhone ? "− Hide" : "+ Or log in with mobile number"}
-            </button>
-            {showPhone && (
-              <div className="mt-4 space-y-4">
-                <div className="inline-flex rounded-[10px] bg-card-2 p-1 text-sm">
-                  {(["legend", "fellow"] as const).map((r) => (
-                    <button key={r} onClick={() => setAs(r)} className={`rounded-lg px-4 py-1.5 font-medium ${as === r ? "bg-black text-white" : "text-muted"}`}>
-                      {r === "legend" ? "I teach" : "I learn"}
-                    </button>
-                  ))}
-                </div>
-                {step === "id" ? (
-                  <>
-                    <div className="flex gap-2">
-                      <select className={`${inputCls} w-24`}><option>+91</option><option>+971</option></select>
-                      <input className={inputCls} placeholder="Any number works" />
-                    </div>
-                    <Button className="w-full" onClick={() => setStep("code")}>Send Code</Button>
-                  </>
-                ) : (
-                  <>
-                    <p className="text-sm text-soft">Type any 6 digits (or leave empty).</p>
-                    <div className="flex gap-2">{[...Array(6)].map((_, i) => <input key={i} maxLength={1} className={`${inputCls} h-12 w-12 text-center text-lg`} />)}</div>
-                    <Button className="w-full" onClick={() => router.push(as === "legend" ? "/studio" : "/journey")}>Continue</Button>
-                  </>
-                )}
-              </div>
-            )}
+          <div className="my-6 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.25em] text-muted">
+            <span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" />
           </div>
 
-          <p className="mt-8 text-sm text-soft">New here? <Link href="/register" className="font-semibold text-white underline decoration-accent underline-offset-4">Create an account</Link></p>
+          {step === "id" ? (
+            <div className="space-y-4">
+              <label className="block">
+                <span className="mb-1.5 block text-[13px] font-semibold text-white">Mobile number <span className="text-accent">*</span></span>
+                <div className="flex gap-2">
+                  <div className="w-24 shrink-0"><select className={inputCls}><option>+91</option><option>+971</option></select></div>
+                  <input className={inputCls} placeholder="98765 43210" />
+                </div>
+              </label>
+              <Button className="w-full" size="lg" onClick={() => setStep("code")}>Continue</Button>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              <p className="text-sm text-soft">Enter the 6-digit code we sent you. (Demo: any digits work.)</p>
+              <div className="flex justify-between gap-2">{[...Array(6)].map((_, i) => <input key={i} maxLength={1} className={`${inputCls} h-12 text-center text-lg`} />)}</div>
+              <Button className="w-full" size="lg" onClick={() => router.push("/journey")}>Continue</Button>
+              <button onClick={() => setStep("id")} className="text-sm text-muted hover:text-white">← Change number</button>
+            </div>
+          )}
+
+          <p className="mt-6 text-center text-[12px] leading-relaxed text-muted">
+            Applying to a programme? Just hit <Link href="/programmes" className="text-white underline decoration-accent underline-offset-4">Apply Now</Link> on it and we&apos;ll set up your account as you go.
+          </p>
         </div>
       </div>
     </div>
